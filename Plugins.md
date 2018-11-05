@@ -8,7 +8,7 @@ To call plugins from `protolock`, ensure an executable is available on the syste
 $ protolock status --plugins=my-plugin,your-plugin
 ```
 
-> **Note:** If you're writing your plugin in Go, see the [`protolock/extend`](https://godoc.org/github.com/nilslice/protolock/extend) package, which should help simplify development.
+> **Note:** If you're writing your plugin in Go, see the [**`protolock/extend`**](https://godoc.org/github.com/nilslice/protolock/extend) package, which should help simplify development.
 
 In the case above, both `my-plugin` and `your-plugin` _must_ be executable programs installed and named by the same names used in the plugin invocation. 
 
