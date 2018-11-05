@@ -8,6 +8,8 @@ To call plugins from `protolock`, ensure an executable is available on the syste
 $ protolock status --plugins=my-plugin,your-plugin
 ```
 
+> **Note:** If you're writing your plugin in Go, see the [`protolock/extend`](https://godoc.org/github.com/nilslice/protolock/extend) package, which should help simplify development.
+
 In the case above, both `my-plugin` and `your-plugin` _must_ be executable programs installed and named by the same names used in the plugin invocation. 
 
 The plugin is executed by `protolock` and is sent a serialized JSON representation of the data accumulated by `protolock` reading the `proto.lock` file (the "current" Protolock), and parsing your .proto files (the "updated" Protolock).
@@ -102,6 +104,6 @@ The warnings and/or error message should be added to the original data sent to y
 }
 ```
 
-*Note:* since your plugin is run independently from and in parallel with other plugins, you may omit the `current` and `update` fields from the data sent by your plugin to `stdout`. Support for ordered serial execution may be introduced in the future, at which point, returning all of the `current` and `updated` data would be required. Omitting these fields should only be done as a performance enhancement if your plugin is running slowly due to a large JSON payload sent between the processes.
+Since your plugin is run independently from and in parallel with other plugins, you may omit the `current` and `update` fields from the data sent by your plugin to `stdout`. Support for ordered serial execution may be introduced in the future, at which point, returning all of the `current` and `updated` data would be required. Omitting these fields should only be done as a performance enhancement if your plugin is running slowly due to a large JSON payload sent between the processes.
 
 See plugin examples in the "plugin-samples" directory in this repository. 
