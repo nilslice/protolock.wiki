@@ -86,7 +86,7 @@ This data is sent to your plugin's `stdin` in the following structure, and must 
 
 You can find more detail about this data by examining the source types in the `parse.go` file within this repository.
 
-Once your has read and processed the data, checking for any custom rules you have implemented, it is the plugin's responsibility to then add any number of warnings and/or an error message, which will be reported back to the `protolock` user.
+Once your plugin has read and processed the data, checking for any custom rules you have implemented, it is the plugin's responsibility to then add any number of warnings and/or an error message, which will be reported back to the `protolock` user.
 
 The warnings and/or error message should be added to the original data sent to your plugin, and sent to `stdout` in the following structure:
 
